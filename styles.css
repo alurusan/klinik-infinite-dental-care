@@ -1,0 +1,2138 @@
+/* ==========================================================================
+   Klinik Infinite Dental Care: v3 Calm Boutique Clinical Design System
+   Dial: ENERGY 2 / RHYTHM 3 / MOTION 1
+   Palette harmonized with official logo (#3A66AF -> WCAG AAA #285399)
+   ========================================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --bg-porcelain: #F5F9FD;
+  --bg-ice: #EAF2FB;
+  --navy: #081E38;
+  --navy-soft: #102B4C;
+  --blue: #285399;
+  --blue-hover: #1F427D;
+  --sky-accent: #8AC4FA;
+  --teal: #0B6B63;
+  --teal-soft: #E8F6F4;
+  --mint-on-navy: #9BE7DE;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+
+  --ink: #081E38;
+  --ink-secondary: #2D4663;
+  --ink-muted: #46607D;
+  --border: #D6E2F0;
+  --border-strong: #B4C8DF;
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #CFE2FA;
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --container: 1200px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --header-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.05vw, 1.04rem);
+  line-height: 1.66;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base layer interaction affordances (R-39) */
+a[href],
+button,
+summary,
+select,
+input[type="range"],
+input[type="date"],
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+/* Keyboard Focus Indicator (R-32) */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.utility-bar :focus-visible,
+.promo-card.is-flagship :focus-visible,
+.section-location :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 4.2vw, 3.45rem);
+  line-height: 1.09;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  line-height: 1.15;
+}
+
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+}
+
+.section-location h2 em {
+  color: var(--sky-accent);
+}
+
+h3, h4 {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  line-height: 1.28;
+}
+
+p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.container {
+  width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   Buttons: Enlarged CTA Typography per Client Revision
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  min-height: 46px;
+  padding: 11px 22px;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-header {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 0.96rem;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 9px 15px;
+  font-size: 0.9rem;
+}
+
+.btn-lg {
+  min-height: 54px;
+  padding: 14px 26px;
+  font-size: 1.125rem; /* 18px */
+}
+
+.btn-xl {
+  min-height: 58px;
+  padding: 16px 30px;
+  font-size: 1.2rem; /* 19.2px */
+}
+
+.btn-xl-ghost {
+  min-height: 58px;
+  padding: 16px 26px;
+  font-size: 1.125rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-ice);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-light {
+  background: #FFFFFF;
+  color: var(--navy);
+}
+
+.btn-light:hover {
+  background: var(--bg-ice);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Two-Tier Clinical Header with Official Logo
+   ========================================================================== */
+.utility-bar {
+  background: var(--navy);
+  color: var(--on-navy-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  padding: 6px 0;
+}
+
+.utility-left,
+.utility-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.utility-sep {
+  opacity: 0.4;
+}
+
+.utility-bar a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.utility-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 6px 0;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.main-nav a:hover {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.menu-toggle:hover {
+  background: var(--bg-porcelain);
+  border-color: var(--blue);
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--border);
+  background: #FFFFFF;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0 20px;
+}
+
+.mobile-menu-inner a:not(.btn) {
+  padding: 13px 4px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 1.04rem;
+  border-bottom: 1px solid var(--bg-porcelain);
+}
+
+.mobile-menu-inner .btn {
+  margin-top: 12px;
+  min-height: 54px;
+  font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Hero: Calm Editorial Intro + Schedule Booking Card + Compact Proof Strip
+   ========================================================================== */
+.hero {
+  background: linear-gradient(180deg, var(--bg-porcelain) 0%, #FFFFFF 100%);
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.25rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-kicker {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.hero-lead {
+  margin-top: 18px;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.68;
+  max-width: 54ch;
+}
+
+.hero-cta-group {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-facts {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.hero-facts dt {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.hero-facts dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Hero Inline Schedule Booking Card (Single purposeful elevation above fold per R-12) */
+.hero-booking-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  box-shadow: 0 18px 40px rgba(8, 30, 56, 0.08);
+}
+
+.hero-booking-head {
+  margin-bottom: 16px;
+}
+
+.booking-kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.hero-booking-head h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+/* Shared Accessible Form Controls */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 140ms ease;
+}
+
+.field input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--blue);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+}
+
+.form-error {
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+}
+
+.form-helper {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Compact Hero Real Clinical Cases Strip (Tasteful & Non-Disturbing) */
+.hero-cases-strip {
+  margin-top: clamp(2rem, 3.8vw, 3rem);
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-cases-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+.hero-cases-head strong {
+  font-size: 0.96rem;
+  color: var(--navy);
+  margin-right: 10px;
+}
+
+.hero-cases-head span {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.hero-cases-more {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.hero-cases-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-case-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.hero-case-pill:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.hero-case-pill img {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  object-position: center 75%;
+  flex-shrink: 0;
+  background: var(--bg-porcelain);
+}
+
+.pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pill-text strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.pill-text span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   Clean Section Headers (Zero Section Numbering)
+   ========================================================================== */
+.section {
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+}
+
+.section-tinted {
+  background: var(--bg-porcelain);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: clamp(1.85rem, 3.2vw, 2.75rem);
+}
+
+.section-kicker {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.section-kicker-light {
+  color: var(--sky-accent);
+}
+
+.section-head-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
+}
+
+.section-head-split > div {
+  max-width: 60ch;
+}
+
+.section-intro {
+  margin-top: 10px;
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  max-width: 60ch;
+}
+
+.promo-policy-note {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #C2E4DF;
+}
+
+/* ==========================================================================
+   Signature Treatments & Harga Promo (Compact, Calm Visual Framing)
+   ========================================================================== */
+.section-treatments {
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.promo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color 150ms ease;
+}
+
+.promo-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Flagship #1 (Dental Spa): Deep Coastal Navy Horizontal Card with Compact Preview */
+.promo-card.is-flagship {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-navy);
+}
+
+.flagship-media-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flagship-thumb-btn {
+  display: block;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  background: var(--navy-soft);
+  overflow: hidden;
+}
+
+.flagship-thumb-btn img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.preview-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-porcelain);
+  color: var(--navy);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.preview-link-btn:hover {
+  background: var(--bg-ice);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.promo-card.is-flagship .preview-link-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+}
+
+.promo-card.is-flagship .preview-link-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Paired Promo Cards (#2 Bleaching & #3 Penambalan Estetik): Compact Side Thumbnail */
+.promo-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.promo-card-head-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.promo-mini-thumb {
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-porcelain);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: border-color 140ms ease;
+}
+
+.promo-mini-thumb:hover {
+  border-color: var(--blue);
+}
+
+.promo-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  border-radius: 6px;
+}
+
+.promo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.promo-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.promo-card.is-flagship .promo-tag {
+  background: rgba(155, 231, 222, 0.14);
+  color: var(--mint-on-navy);
+  border: 1px solid rgba(155, 231, 222, 0.3);
+}
+
+.promo-duration {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.promo-card.is-flagship .promo-duration {
+  color: var(--on-navy-muted);
+}
+
+.promo-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  line-height: 1.18;
+  margin-top: 8px;
+}
+
+.promo-card.is-flagship h3 {
+  color: #FFFFFF;
+}
+
+.promo-desc {
+  margin-top: 10px;
+  font-size: 0.96rem;
+}
+
+.promo-card.is-flagship .promo-desc {
+  color: var(--on-navy-muted);
+}
+
+.promo-suitable {
+  margin-top: 10px;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+}
+
+.promo-card.is-flagship .promo-suitable {
+  color: #B4D0F0;
+}
+
+.promo-card.is-flagship .promo-suitable strong {
+  color: #FFFFFF;
+}
+
+.promo-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.promo-card.is-flagship .promo-price-row {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.price-normal {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.promo-card.is-flagship .price-normal {
+  color: var(--on-navy-muted);
+}
+
+.price-promo {
+  font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.promo-card.is-flagship .price-promo {
+  color: #FFFFFF;
+}
+
+.price-save {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.promo-card.is-flagship .price-save {
+  color: var(--mint-on-navy);
+}
+
+.promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Priority Revised Treatments: Veneer, PSA, Gigi Tiruan (Zero numbering) */
+.key-treatments-block {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+
+.subsection-head {
+  margin-bottom: 20px;
+  max-width: 62ch;
+}
+
+.subsection-head p {
+  margin-top: 6px;
+}
+
+.key-treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.key-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  background: var(--bg-porcelain);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-md);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.key-card:hover {
+  background: #FFFFFF;
+  border-color: var(--blue);
+}
+
+.key-card-cat {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.key-card h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.38rem;
+  line-height: 1.22;
+}
+
+.key-card p {
+  margin-top: 8px;
+  font-size: 0.94rem;
+}
+
+.key-card-price {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Collapsible Full Catalog Drawer */
+.catalog-drawer {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+.catalog-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  min-height: 58px;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: left;
+}
+
+.catalog-toggle:hover {
+  background: var(--bg-porcelain);
+}
+
+.toggle-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.catalog-panel {
+  border-top: 1px solid var(--border);
+  padding: 6px 24px 24px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table th,
+.price-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.price-table th {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.price-table td {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.table-action-btn {
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue);
+}
+
+.table-action-btn:hover {
+  color: var(--blue-hover);
+  text-decoration: underline;
+}
+
+.table-footnote {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Clinical Cases Gallery (Compact 5-Column Grid, Comfortable Scale)
+   ========================================================================== */
+.section-cases {
+  border-top: 1px solid var(--border);
+}
+
+.case-filters,
+.doctor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.doctor-filters {
+  margin-top: 20px;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.status-message {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-porcelain);
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 7px 0;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.case-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.case-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  max-height: 195px;
+  background: var(--bg-porcelain);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-meta {
+  padding: 10px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.case-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.case-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.cases-footer {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Insurance, Payment Methods, Installments & DP Band
+   ========================================================================== */
+.payment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.partner-block + .partner-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.block-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.partner-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  min-height: 64px;
+}
+
+.partner-svg {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.partner-note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  max-width: 54ch;
+}
+
+.dp-callout {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.dp-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.dp-callout h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+.dp-callout ul {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-secondary);
+}
+
+.dp-callout li {
+  font-size: 0.94rem;
+}
+
+.dp-callout strong {
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Doctors (with Filter & Direct Schedule Booking) & Clinic Comfort
+   ========================================================================== */
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.doctors-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doctor-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+.doctor-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doctor-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-ice);
+  color: var(--navy);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.doctor-info h3 {
+  font-size: 0.97rem;
+  line-height: 1.32;
+}
+
+.doctor-focus {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.doctor-schedule {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.facilities-col {
+  background: var(--bg-porcelain);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.facilities-col h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.55rem;
+}
+
+.facilities-intro {
+  margin-top: 8px;
+  font-size: 0.94rem;
+}
+
+.facilities-list {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.facility-item {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.facility-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.facility-item h4 {
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.facility-item p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   FAQ Accordion
+   ========================================================================== */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.faq-intro .btn {
+  margin-top: 24px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 4px;
+  min-height: 60px;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: left;
+}
+
+.faq-trigger:hover {
+  color: var(--blue);
+}
+
+.faq-icon {
+  font-size: 1.4rem;
+  color: var(--blue);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-panel {
+  padding: 0 4px 20px;
+}
+
+.faq-panel p {
+  font-size: 0.97rem;
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   Location & Booking Band (Deep Coastal Navy)
+   ========================================================================== */
+.section-location {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.section-location h2,
+.section-location h3 {
+  color: var(--on-navy);
+}
+
+.section-location p {
+  color: var(--on-navy-muted);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.location-address {
+  margin-top: 16px;
+  font-size: 1.04rem;
+}
+
+.location-address strong {
+  color: #FFFFFF;
+}
+
+.location-meta {
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 14px;
+}
+
+.location-meta dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sky-accent);
+}
+
+.location-meta dd {
+  margin: 2px 0 0;
+  color: #FFFFFF;
+  font-size: 0.98rem;
+}
+
+.location-meta a {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.location-actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.location-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.location-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.55rem;
+}
+
+.location-card p {
+  margin-top: 10px;
+}
+
+.inline-map-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  min-height: 46px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+
+.inline-map-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.social-row {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.social-row > span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--on-navy-muted);
+  margin-bottom: 10px;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-links a {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Footer with Official Logo
+   ========================================================================== */
+.site-footer {
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  padding: 38px 0 30px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 40px;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  margin-top: 6px;
+  font-size: 0.91rem;
+}
+
+.footer-contact a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.footer-nav-group a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+.footer-nav-group a:hover {
+  color: var(--blue);
+}
+
+.footer-bottom {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bg-porcelain);
+}
+
+.footer-bottom p {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Mobile Sticky Bottom CTA
+   ========================================================================== */
+.mobile-sticky-cta {
+  display: none;
+}
+
+/* ==========================================================================
+   Accessible Modals (Booking Schedule Modal + Case Lightbox)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 30, 56, 0.72);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(8, 30, 56, 0.36);
+}
+
+.lightbox-dialog {
+  width: min(660px, 100%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+}
+
+.modal-close {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--navy);
+  background: var(--bg-porcelain);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.modal-close:hover {
+  background: var(--bg-ice);
+  border-color: var(--blue);
+}
+
+/* WhatsApp Reservation Preview inside Booking Modal */
+.wa-preview-card {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--bg-porcelain);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-md);
+}
+
+.wa-preview-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.wa-preview-text {
+  margin: 0 0 14px;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wa-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.copy-status {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.modal-alt-link {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.modal-alt-link a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lightbox Media & Interactive Before-After Slider (inside Lightbox on click) */
+.lightbox-category {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.lightbox-media {
+  overflow: auto;
+  background: var(--navy);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 58dvh;
+  padding: 12px;
+}
+
+.lightbox-media > img {
+  width: auto;
+  max-width: 100%;
+  max-height: 54dvh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox-media > img[hidden] {
+  display: none;
+}
+
+.ba-stage {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  user-select: none;
+  background: var(--navy);
+}
+
+.ba-stage[hidden] {
+  display: none;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-before-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ba-label {
+  position: absolute;
+  top: 12px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(8, 30, 56, 0.86);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.ba-label-left { left: 12px; }
+.ba-label-right { right: 12px; }
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #FFFFFF;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--navy);
+  border: 2px solid var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 3;
+}
+
+.lightbox-footer {
+  padding: 16px 22px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lightbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Responsive States: Tablet (700px - 1060px) & Phone (< 700px)
+   ========================================================================== */
+@media (max-width: 1060px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promo-card.is-flagship {
+    grid-template-columns: 1fr;
+  }
+
+  .flagship-media-box {
+    max-width: 280px;
+  }
+
+  .key-treatments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cases-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .payment-grid,
+  .team-layout,
+  .faq-layout,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .utility-bar,
+  .btn-header {
+    display: none;
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+
+  .hero {
+    padding: 1.5rem 0 2.25rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-facts,
+  .form-row,
+  .hero-cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 2.5rem 0;
+  }
+
+  .signature-grid,
+  .key-treatments-grid,
+  .doctors-list {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-card-header {
+    flex-direction: column-reverse;
+  }
+
+  .promo-mini-thumb {
+    width: 84px;
+    height: 84px;
+  }
+
+  .cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .case-thumb {
+    max-height: 165px;
+  }
+
+  .promo-actions .btn,
+  .location-actions .btn,
+  .wa-preview-actions .btn {
+    width: 100%;
+  }
+
+  .lightbox-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lightbox-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Reserve space so sticky bottom bar never covers footer content (R-03) */
+  .site-footer {
+    padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-sticky-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px rgba(8, 30, 56, 0.12);
+  }
+
+  .btn-sticky {
+    width: 100%;
+    min-height: 56px;
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
