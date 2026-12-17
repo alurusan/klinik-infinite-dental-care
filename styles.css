@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Klinik Infinite Dental Care: v3 Calm Boutique Clinical Design System
+   Klinik Infinite Dental Care: v4 Boutique Clinical Design System
    Dial: ENERGY 2 / RHYTHM 3 / MOTION 1
    Palette harmonized with official logo (#3A66AF -> WCAG AAA #285399)
    ========================================================================== */
@@ -33,7 +33,7 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-lg: 14px;
 
   --container: 1200px;
   --gutter: clamp(1rem, 3vw, 2.25rem);
@@ -108,17 +108,18 @@ h1, h2 {
 }
 
 h1 {
-  font-size: clamp(2.3rem, 4.2vw, 3.45rem);
+  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
   line-height: 1.09;
 }
 
 h2 {
-  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
   line-height: 1.15;
 }
 
 h1 em,
-h2 em {
+h2 em,
+.team-subheading em {
   font-style: italic;
   font-weight: 400;
   color: var(--blue);
@@ -197,7 +198,7 @@ p {
 .btn-header {
   min-height: 44px;
   padding: 10px 20px;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 .btn-sm {
@@ -208,19 +209,19 @@ p {
 
 .btn-lg {
   min-height: 54px;
-  padding: 14px 26px;
+  padding: 14px 24px;
   font-size: 1.125rem; /* 18px */
 }
 
 .btn-xl {
   min-height: 58px;
-  padding: 16px 30px;
+  padding: 16px 28px;
   font-size: 1.2rem; /* 19.2px */
 }
 
 .btn-xl-ghost {
   min-height: 58px;
-  padding: 16px 26px;
+  padding: 16px 24px;
   font-size: 1.125rem;
 }
 
@@ -270,7 +271,7 @@ p {
 }
 
 /* ==========================================================================
-   Two-Tier Clinical Header with Official Logo
+   Two-Tier Clinical Header (Solid Pure White Sticky Bar)
    ========================================================================== */
 .utility-bar {
   background: var(--navy);
@@ -344,7 +345,7 @@ p {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
 }
 
 .main-nav a {
@@ -416,94 +417,248 @@ p {
 }
 
 /* ==========================================================================
-   Hero: Calm Editorial Intro + Schedule Booking Card + Compact Proof Strip
+   Hero: Real Clinic Interior Ambience + Quick Schedule + Use-Case Links
    ========================================================================== */
 .hero {
   background: linear-gradient(180deg, var(--bg-porcelain) 0%, #FFFFFF 100%);
-  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.25rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(2.25rem, 4vw, 3.25rem);
   border-bottom: 1px solid var(--border);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(2rem, 4.2vw, 3.75rem);
   align-items: center;
 }
 
 .hero-kicker {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--blue);
   margin-bottom: 12px;
 }
 
 .hero-lead {
-  margin-top: 18px;
-  font-size: clamp(1rem, 1.15vw, 1.1rem);
-  line-height: 1.68;
-  max-width: 54ch;
+  margin-top: 16px;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.66;
+  max-width: 52ch;
 }
 
 .hero-cta-group {
-  margin-top: 26px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
 }
 
-.hero-facts {
-  margin: 26px 0 0;
+/* Non-disturbing above-the-fold real use-case links */
+.hero-usecase-bar {
+  margin-top: 26px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 24px;
 }
 
-.hero-facts dt {
+.hero-usecase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hero-usecase-head span {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.hero-usecase-head a {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.hero-usecase-head a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-usecase-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.usecase-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.usecase-chip:hover {
+  border-color: var(--blue);
+  background: var(--bg-ice);
+  color: var(--blue);
+}
+
+/* Real Clinic Interior Visual Showcase (Single intentional Hero elevation per R-12) */
+.hero-clinic-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clinic-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--navy);
+  box-shadow: 0 18px 42px rgba(8, 30, 56, 0.1);
+}
+
+.clinic-stage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.clinic-stage-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 18px 14px;
+  background: linear-gradient(180deg, rgba(8, 30, 56, 0) 0%, rgba(8, 30, 56, 0.84) 55%, rgba(8, 30, 56, 0.94) 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.clinic-stage-caption strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.clinic-stage-caption span {
+  font-size: 0.83rem;
+  color: var(--on-navy-muted);
+  line-height: 1.4;
+}
+
+.room-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.room-tab {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.room-tab:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.room-tab.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Docked Quick Schedule Strip (Clean 1-Row Desktop, Full-Width Mobile) */
+.quick-schedule-bar {
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.05fr) minmax(0, 0.85fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.qs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.qs-field label,
+.field label {
   font-size: 0.83rem;
   font-weight: 700;
   color: var(--navy);
-  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
 }
 
-.hero-facts dd {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  line-height: 1.5;
-}
-
-/* Hero Inline Schedule Booking Card (Single purposeful elevation above fold per R-12) */
-.hero-booking-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
-  box-shadow: 0 18px 40px rgba(8, 30, 56, 0.08);
-}
-
-.hero-booking-head {
-  margin-bottom: 16px;
-}
-
-.booking-kicker {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--teal);
-  margin-bottom: 4px;
-}
-
-.hero-booking-head h2 {
-  font-size: 1.55rem;
+.date-readable {
   font-weight: 600;
+  color: var(--blue);
+  font-size: 0.78rem;
 }
 
-/* Shared Accessible Form Controls */
+.qs-field input,
+.qs-field select,
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 140ms ease;
+}
+
+.qs-field input:hover,
+.qs-field select:hover,
+.field input:hover,
+.field select:hover {
+  border-color: var(--blue);
+}
+
+.qs-submit {
+  min-height: 48px;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+/* Shared Accessible Form Controls inside Modal */
 .booking-form {
   display: flex;
   flex-direction: column;
@@ -522,39 +677,9 @@ p {
   gap: 5px;
 }
 
-.field label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.field input,
-.field select {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 13px;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--ink);
-  background: #FFFFFF;
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  transition: border-color 140ms ease;
-}
-
 .field input::placeholder {
   color: var(--ink-muted);
   opacity: 0.85;
-}
-
-.field input:hover,
-.field select:hover {
-  border-color: var(--blue);
-}
-
-.field input:focus,
-.field select:focus {
-  border-color: var(--blue);
 }
 
 .form-error {
@@ -567,110 +692,11 @@ p {
   border-radius: var(--radius-sm);
 }
 
-.form-helper {
-  font-size: 0.83rem;
-  color: var(--ink-muted);
-  text-align: center;
-}
-
-/* Compact Hero Real Clinical Cases Strip (Tasteful & Non-Disturbing) */
-.hero-cases-strip {
-  margin-top: clamp(2rem, 3.8vw, 3rem);
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-}
-
-.hero-cases-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 20px;
-  margin-bottom: 14px;
-}
-
-.hero-cases-head strong {
-  font-size: 0.96rem;
-  color: var(--navy);
-  margin-right: 10px;
-}
-
-.hero-cases-head span {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
-.hero-cases-more {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--blue);
-  text-decoration: none;
-  padding: 4px 0;
-}
-
-.hero-cases-more:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.hero-cases-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.hero-case-pill {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px 8px 8px;
-  text-align: left;
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition: border-color 150ms ease, transform 150ms ease;
-}
-
-.hero-case-pill:hover {
-  border-color: var(--blue);
-  transform: translateY(-2px);
-}
-
-.hero-case-pill img {
-  width: 68px;
-  height: 68px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  object-position: center 75%;
-  flex-shrink: 0;
-  background: var(--bg-porcelain);
-}
-
-.pill-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.pill-text strong {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.25;
-}
-
-.pill-text span {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  line-height: 1.3;
-}
-
 /* ==========================================================================
-   Clean Section Headers (Zero Section Numbering)
+   Section Headers & Rhythm
    ========================================================================== */
 .section {
-  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0;
 }
 
 .section-tinted {
@@ -680,11 +706,12 @@ p {
 }
 
 .section-header {
-  margin-bottom: clamp(1.85rem, 3.2vw, 2.75rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 66ch;
 }
 
 .section-kicker {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--blue);
   margin-bottom: 8px;
@@ -694,39 +721,21 @@ p {
   color: var(--sky-accent);
 }
 
-.section-head-split {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px 32px;
-}
-
-.section-head-split > div {
-  max-width: 60ch;
-}
-
 .section-intro {
   margin-top: 10px;
-  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  font-size: clamp(0.98rem, 1.12vw, 1.05rem);
   max-width: 60ch;
 }
 
-.promo-policy-note {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--teal);
-  background: var(--teal-soft);
-  padding: 11px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #C2E4DF;
+.section-intro strong {
+  color: var(--navy);
 }
 
 /* ==========================================================================
-   Signature Treatments & Harga Promo (Compact, Calm Visual Framing)
+   Signature Treatments & Harga Promo (Clean Side-by-Side Before | After)
    ========================================================================== */
 .section-treatments {
-  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: clamp(2.75rem, 5vw, 4.25rem);
 }
 
 .signature-grid {
@@ -738,12 +747,10 @@ p {
 .promo-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  padding: clamp(1.35rem, 2.5vw, 2rem);
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  overflow: hidden;
   transition: border-color 150ms ease;
 }
 
@@ -751,114 +758,81 @@ p {
   border-color: var(--border-strong);
 }
 
-/* Flagship #1 (Dental Spa): Deep Coastal Navy Horizontal Card with Compact Preview */
+/* Flagship #1 (Dental Spa): Deep Coastal Navy Horizontal Card */
 .promo-card.is-flagship {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
   background: var(--navy);
   border-color: var(--navy);
   color: var(--on-navy);
 }
 
-.flagship-media-box {
+.promo-media-wrap {
+  position: relative;
+  background: var(--bg-porcelain);
+  padding: 14px 14px 0;
+}
+
+.promo-card.is-flagship .promo-media-wrap {
+  background: var(--navy-soft);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.flagship-thumb-btn {
-  display: block;
-  padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-md);
-  background: var(--navy-soft);
-  overflow: hidden;
-}
-
-.flagship-thumb-btn img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.preview-link-btn {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 6px 12px;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 700;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-porcelain);
-  color: var(--navy);
-  transition: background-color 140ms ease, border-color 140ms ease;
+  gap: 12px;
 }
 
-.preview-link-btn:hover {
-  background: var(--bg-ice);
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.promo-card.is-flagship .preview-link-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.26);
-  color: #FFFFFF;
-}
-
-.promo-card.is-flagship .preview-link-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Paired Promo Cards (#2 Bleaching & #3 Penambalan Estetik): Compact Side Thumbnail */
-.promo-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.promo-card-head-text {
-  min-width: 0;
-  flex: 1;
-}
-
-.promo-mini-thumb {
-  width: 96px;
-  height: 96px;
-  padding: 4px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-porcelain);
-  flex-shrink: 0;
-  overflow: hidden;
-  transition: border-color 140ms ease;
-}
-
-.promo-mini-thumb:hover {
-  border-color: var(--blue);
-}
-
-.promo-mini-thumb img {
+.promo-ba-trigger {
+  position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.promo-card.is-flagship .promo-ba-trigger {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.promo-ba-trigger img {
+  width: 100%;
+  aspect-ratio: 1200 / 440;
   object-fit: cover;
-  object-position: center 75%;
-  border-radius: 6px;
+}
+
+.ba-corner {
+  position: absolute;
+  bottom: 8px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(8, 30, 56, 0.82);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.ba-corner-left { left: 8px; }
+.ba-corner-right { right: 8px; }
+
+.promo-body {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .promo-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .promo-tag {
@@ -878,7 +852,7 @@ p {
 }
 
 .promo-duration {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -887,12 +861,12 @@ p {
   color: var(--on-navy-muted);
 }
 
-.promo-card h3 {
+.promo-body h3 {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(1.5rem, 2.2vw, 1.95rem);
   line-height: 1.18;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .promo-card.is-flagship h3 {
@@ -920,6 +894,11 @@ p {
 
 .promo-card.is-flagship .promo-suitable strong {
   color: #FFFFFF;
+}
+
+.promo-footer {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .promo-price-row {
@@ -974,10 +953,43 @@ p {
   margin-top: 14px;
 }
 
-/* Priority Revised Treatments: Veneer, PSA, Gigi Tiruan (Zero numbering) */
+.preview-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-porcelain);
+  color: var(--navy);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.preview-link-btn:hover {
+  background: var(--bg-ice);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.promo-card.is-flagship .preview-link-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  width: 100%;
+}
+
+.promo-card.is-flagship .preview-link-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Priority Revised Treatments: Veneer, PSA, Gigi Tiruan (Baseline-Locked Flex, No Colored Top Border) */
 .key-treatments-block {
-  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
-  padding-top: clamp(2rem, 3.5vw, 3rem);
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: clamp(2rem, 3.5vw, 2.75rem);
   border-top: 1px solid var(--border);
 }
 
@@ -999,12 +1011,9 @@ p {
 .key-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
   padding: 24px;
   background: var(--bg-porcelain);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
   border-radius: var(--radius-md);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
@@ -1029,23 +1038,31 @@ p {
   line-height: 1.22;
 }
 
-.key-card p {
+.key-card-desc {
   margin-top: 8px;
   font-size: 0.94rem;
 }
 
+.key-card-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .key-card-price {
-  margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink-muted);
+  min-height: 3.1em;
 }
 
 /* Collapsible Full Catalog Drawer */
 .catalog-drawer {
-  margin-top: 28px;
+  margin-top: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: #FFFFFF;
@@ -1136,7 +1153,7 @@ p {
 }
 
 /* ==========================================================================
-   Clinical Cases Gallery (Compact 5-Column Grid, Comfortable Scale)
+   Clinical Cases Gallery (Uncropped Soft Mat Previews, Tight Rhythm)
    ========================================================================== */
 .section-cases {
   border-top: 1px solid var(--border);
@@ -1147,18 +1164,18 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .doctor-filters {
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .filter-btn {
   min-height: 44px;
-  padding: 9px 16px;
+  padding: 9px 15px;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   font-weight: 700;
   color: var(--ink-secondary);
   background: #FFFFFF;
@@ -1210,13 +1227,14 @@ p {
   transform: translateY(-2px);
 }
 
+/* Soft porcelain mat with object-fit: contain prevents awkward half-nose/chin crops */
 .case-thumb {
   width: 100%;
-  aspect-ratio: 4 / 4.3;
-  max-height: 195px;
-  background: var(--bg-porcelain);
+  aspect-ratio: 4 / 5;
+  background: #EFF4FA;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  padding: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1225,7 +1243,8 @@ p {
 .case-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
 .case-meta {
@@ -1236,26 +1255,26 @@ p {
 }
 
 .case-cat {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   color: var(--blue);
 }
 
 .case-title {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--navy);
   line-height: 1.3;
 }
 
 .cases-footer {
-  margin-top: 28px;
+  margin-top: 22px;
   display: flex;
   justify-content: center;
 }
 
 /* ==========================================================================
-   Insurance, Payment Methods, Installments & DP Band
+   Insurance, Payment Methods, Installments & DP Band (Balanced Grids)
    ========================================================================== */
 .payment-grid {
   display: grid;
@@ -1265,7 +1284,7 @@ p {
 }
 
 .partner-block + .partner-block {
-  margin-top: 26px;
+  margin-top: 24px;
   padding-top: 22px;
   border-top: 1px solid var(--border);
 }
@@ -1274,34 +1293,35 @@ p {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-muted);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-.logo-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .partner-logo-card {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px 18px;
-  min-height: 64px;
+  padding: 10px 12px;
+  min-height: 58px;
 }
 
 .partner-svg {
-  height: 36px;
+  height: 32px;
   width: auto;
+  max-width: 100%;
   display: block;
 }
 
 .partner-note {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 0.9rem;
   color: var(--ink-muted);
   max-width: 54ch;
@@ -1310,9 +1330,8 @@ p {
 .dp-callout {
   background: #FFFFFF;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3vw, 2.15rem);
+  padding: clamp(1.4rem, 2.8vw, 2rem);
 }
 
 .dp-badge {
@@ -1329,16 +1348,16 @@ p {
 .dp-callout h3 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.5rem;
-  margin-bottom: 14px;
+  font-size: 1.48rem;
+  margin-bottom: 12px;
 }
 
 .dp-callout ul {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   color: var(--ink-secondary);
 }
 
@@ -1351,11 +1370,65 @@ p {
 }
 
 /* ==========================================================================
-   Doctors (with Filter & Direct Schedule Booking) & Clinic Comfort
+   Clinic Rooms Gallery (3 Real Photos) + Doctors & Facilities
    ========================================================================== */
+.clinic-rooms-block {
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.room-card {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.room-card figcaption {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.room-card h3 {
+  font-size: 1.04rem;
+  color: var(--navy);
+}
+
+.room-card p {
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.team-subheading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
 .team-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
   gap: clamp(2rem, 4.5vw, 4rem);
   align-items: start;
 }
@@ -1363,15 +1436,15 @@ p {
 .doctors-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .doctor-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: #FFFFFF;
@@ -1384,65 +1457,65 @@ p {
 }
 
 .doctor-avatar {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   background: var(--bg-ice);
   color: var(--navy);
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
-.doctor-info h3 {
-  font-size: 0.97rem;
-  line-height: 1.32;
+.doctor-info h4 {
+  font-size: 0.96rem;
+  line-height: 1.3;
 }
 
 .doctor-focus {
   margin-top: 3px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--blue);
 }
 
 .doctor-schedule {
-  margin-top: 6px;
-  font-size: 0.82rem;
+  margin-top: 5px;
+  font-size: 0.81rem;
   color: var(--ink-muted);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 .facilities-col {
   background: var(--bg-porcelain);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.4rem, 2.8vw, 2rem);
 }
 
 .facilities-col h3 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
 }
 
 .facilities-intro {
   margin-top: 8px;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
 }
 
 .facilities-list {
-  margin-top: 22px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .facility-item {
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
@@ -1452,27 +1525,47 @@ p {
 }
 
 .facility-item h4 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--navy);
 }
 
 .facility-item p {
   margin-top: 4px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 /* ==========================================================================
-   FAQ Accordion
+   FAQ Accordion + Warm Clinic Lounge Visual
    ========================================================================== */
 .faq-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(2rem, 4.5vw, 4.5rem);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(2rem, 4.5vw, 4.25rem);
   align-items: start;
 }
 
 .faq-intro .btn {
-  margin-top: 24px;
+  margin-top: 20px;
+}
+
+.faq-clinic-photo {
+  margin: 24px 0 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-clinic-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.faq-clinic-photo figcaption {
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 .faq-list {
@@ -1494,7 +1587,7 @@ p {
   background: transparent;
   border: 0;
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--navy);
   text-align: left;
@@ -1516,7 +1609,7 @@ p {
 }
 
 .faq-panel p {
-  font-size: 0.97rem;
+  font-size: 0.96rem;
   max-width: 62ch;
 }
 
@@ -1545,7 +1638,7 @@ p {
 }
 
 .location-address {
-  margin-top: 16px;
+  margin-top: 14px;
   font-size: 1.04rem;
 }
 
@@ -1554,8 +1647,8 @@ p {
 }
 
 .location-meta {
-  margin: 26px 0 0;
-  padding-top: 22px;
+  margin: 24px 0 0;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   gap: 14px;
@@ -1580,7 +1673,7 @@ p {
 }
 
 .location-actions {
-  margin-top: 30px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1590,7 +1683,7 @@ p {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3vw, 2.35rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .location-card h3 {
@@ -1606,7 +1699,7 @@ p {
 .inline-map-link {
   display: inline-flex;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 18px;
   min-height: 46px;
   padding: 10px 18px;
   background: rgba(255, 255, 255, 0.12);
@@ -1623,8 +1716,8 @@ p {
 }
 
 .social-row {
-  margin-top: 26px;
-  padding-top: 20px;
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -1658,7 +1751,7 @@ p {
 .site-footer {
   background: #FFFFFF;
   border-top: 1px solid var(--border);
-  padding: 38px 0 30px;
+  padding: 36px 0 28px;
 }
 
 .footer-inner {
@@ -1709,8 +1802,8 @@ p {
 }
 
 .footer-bottom {
-  margin-top: 24px;
-  padding-top: 18px;
+  margin-top: 22px;
+  padding-top: 16px;
   border-top: 1px solid var(--bg-porcelain);
 }
 
@@ -1720,7 +1813,7 @@ p {
 }
 
 /* ==========================================================================
-   Mobile Sticky Bottom CTA
+   Mobile Sticky Bottom CTA (Auto-Hidden while Hero is in view)
    ========================================================================== */
 .mobile-sticky-cta {
   display: none;
@@ -1774,6 +1867,14 @@ p {
   border-bottom: 1px solid var(--border);
 }
 
+.booking-kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 2px;
+}
+
 .modal-body {
   padding: 20px 22px 24px;
   overflow-y: auto;
@@ -1802,7 +1903,6 @@ p {
   padding: 16px;
   background: var(--bg-porcelain);
   border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--teal);
   border-radius: var(--radius-md);
 }
 
@@ -1854,7 +1954,7 @@ p {
   text-underline-offset: 3px;
 }
 
-/* Lightbox Media & Interactive Before-After Slider (inside Lightbox on click) */
+/* Lightbox Media & Interactive Before-After Slider */
 .lightbox-category {
   display: block;
   font-size: 0.78rem;
@@ -1996,22 +2096,24 @@ p {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
-  .hero-cases-grid {
+  .quick-schedule-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qs-submit {
+    grid-column: 1 / -1;
+    width: 100%;
   }
 
   .promo-card.is-flagship {
     grid-template-columns: 1fr;
   }
 
-  .flagship-media-box {
-    max-width: 280px;
-  }
-
-  .key-treatments-grid {
+  .key-treatments-grid,
+  .rooms-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2024,6 +2126,10 @@ p {
   .faq-layout,
   .location-grid {
     grid-template-columns: 1fr;
+  }
+
+  .faq-clinic-photo {
+    max-width: 480px;
   }
 }
 
@@ -2050,9 +2156,28 @@ p {
     align-items: stretch;
   }
 
-  .hero-facts,
-  .form-row,
-  .hero-cases-grid {
+  .hero-usecase-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .usecase-chip {
+    font-size: 0.82rem;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .room-tab {
+    font-size: 0.78rem;
+    padding: 8px 6px;
+  }
+
+  .quick-schedule-bar {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .form-row {
     grid-template-columns: 1fr;
   }
 
@@ -2062,17 +2187,17 @@ p {
 
   .signature-grid,
   .key-treatments-grid,
-  .doctors-list {
+  .rooms-grid {
     grid-template-columns: 1fr;
   }
 
-  .promo-card-header {
-    flex-direction: column-reverse;
+  .doctors-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .promo-mini-thumb {
-    width: 84px;
-    height: 84px;
+  .doctor-card {
+    padding: 14px;
   }
 
   .cases-grid {
@@ -2080,11 +2205,21 @@ p {
     gap: 10px;
   }
 
-  .case-thumb {
-    max-height: 165px;
+  .logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logo-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .promo-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .promo-actions .btn,
+  .promo-actions .preview-link-btn,
   .location-actions .btn,
   .wa-preview-actions .btn {
     width: 100%;
@@ -2100,7 +2235,6 @@ p {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* Reserve space so sticky bottom bar never covers footer content (R-03) */
   .site-footer {
     padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px));
   }
@@ -2116,12 +2250,19 @@ p {
     border-top: 1px solid var(--border);
     padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -8px 24px rgba(8, 30, 56, 0.12);
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .mobile-sticky-cta.is-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
   }
 
   .btn-sticky {
     width: 100%;
-    min-height: 56px;
-    font-size: 1.15rem;
+    min-height: 54px;
+    font-size: 1.125rem;
   }
 }
 

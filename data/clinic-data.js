@@ -25,6 +25,42 @@ window.CLINIC_DATA = {
     tiktokHandle: "@infinitedentalcare"
   },
 
+  /**
+   * Foto Ruangan Asli Klinik Infinite Dental Care (Gedung Lima, Jl. Sunda 55-61)
+   */
+  clinicRooms: [
+    {
+      id: "ruang-perawatan-1",
+      tabLabel: "Ruang Perawatan",
+      title: "Ruang Perawatan Utama",
+      caption: "Dental unit modern lengkap dengan monitor intraoral, scaler air hangat, dan pencahayaan nyaman.",
+      image: "assets/clinic/ruang-perawatan-biru.jpg",
+      width: 1200,
+      height: 900,
+      alt: "Ruang perawatan utama Klinik Infinite Dental Care dengan dental unit biru modern dan lantai kayu hangat"
+    },
+    {
+      id: "ruang-tunggu",
+      tabLabel: "Ruang Tunggu",
+      title: "Resepsionis & Ruang Tunggu",
+      caption: "Area tunggu ber-Wi-Fi dengan sofa nyaman, meja resepsionis marmer, dan pembayaran QRIS langsung di tempat.",
+      image: "assets/clinic/ruang-tunggu-resepsionis.jpg",
+      width: 1200,
+      height: 900,
+      alt: "Area resepsionis marmer dan sofa ruang tunggu nyaman di Klinik Infinite Dental Care Bandung"
+    },
+    {
+      id: "ruang-ramah-anak",
+      tabLabel: "Ramah Anak & Dewasa",
+      title: "Ruang Tindakan Ramah Anak",
+      caption: "Dilengkapi TV dinding dan sentuhan dekorasi ramah anak agar kunjungan pertama terasa tenang.",
+      image: "assets/clinic/ruang-perawatan-anak.jpg",
+      width: 1200,
+      height: 900,
+      alt: "Ruang tindakan ramah anak dan dewasa di Klinik Infinite Dental Care dengan dekorasi ceria dan dental unit modern"
+    }
+  ],
+
   bookingTreatments: [
     "Dental Spa (Promo Rp 560.000)",
     "Express White Bleaching (Promo Rp 2.000.000)",
@@ -68,17 +104,18 @@ window.CLINIC_DATA = {
       normalPrice: "Rp 700.000",
       promoPrice: "Rp 560.000",
       savings: "Hemat Rp 140.000",
-      duration: "30 - 45 menit",
+      duration: "Durasi 30 - 45 menit",
       audience: "Anak dan dewasa",
       summary:
         "8 tahap pembersihan karang gigi menggunakan scaler air hangat yang minim ngilu, ditambah vitamin gigi, massage gusi, dan whitening booster.",
       suitableFor:
         "Pasien dengan karang gigi, gusi mudah berdarah, atau ingin gigi lebih bersih dan cerah.",
-      image: "assets/cases/hero-dental-spa-after.jpg",
+      image: "assets/cases/dental-spa-card-ba.jpg",
       imageWidth: 1200,
-      imageHeight: 800,
-      imageAlt: "Hasil setelah perawatan Dental Spa di Klinik Infinite Dental Care",
-      ctaLabel: "Booking Promo Dental Spa"
+      imageHeight: 440,
+      imageAlt: "Perbandingan sebelum dan sesudah perawatan Dental Spa di Klinik Infinite Dental Care",
+      ctaLabel: "Booking Promo Dental Spa",
+      previewLabel: "Buka Slider Before-After"
     },
     {
       id: "express-white-bleaching",
@@ -89,17 +126,18 @@ window.CLINIC_DATA = {
       normalPrice: "Rp 2.500.000",
       promoPrice: "Rp 2.000.000",
       savings: "Hemat Rp 500.000",
-      duration: "45 - 60 menit",
+      duration: "Durasi 45 - 60 menit",
       audience: "Pemula dan dewasa",
       summary:
         "Pencerahan gigi dengan sinar UV yang membantu mengembalikan warna putih alami tanpa mengikis enamel. Hasil terlihat setelah satu sesi.",
       suitableFor:
         "Gigi menguning akibat kopi, teh, atau makanan dan ingin warna gigi kembali cerah natural.",
-      image: "assets/cases/bleaching-shade-1.jpg",
-      imageWidth: 800,
-      imageHeight: 1422,
-      imageAlt: "Hasil sebelum dan sesudah Express White Bleaching dengan perbandingan shade guide",
-      ctaLabel: "Booking Promo Bleaching"
+      image: "assets/cases/bleaching-card-ba.jpg",
+      imageWidth: 1200,
+      imageHeight: 440,
+      imageAlt: "Perbandingan sebelum dan sesudah Express White Bleaching dengan shade guide",
+      ctaLabel: "Booking Promo Bleaching",
+      previewLabel: "Lihat Detail Foto"
     },
     {
       id: "penambalan-estetik",
@@ -110,17 +148,18 @@ window.CLINIC_DATA = {
       normalPrice: "Rp 1.000.000",
       promoPrice: "Rp 750.000",
       savings: "Hemat Rp 250.000",
-      duration: "30 - 60 menit",
+      duration: "Durasi 30 - 60 menit",
       audience: "Gigi depan berlubang atau patah",
       summary:
         "Restorasi gigi depan menggunakan bahan komposit sewarna gigi asli agar lubang, celah, atau tepi gigi patah kembali menyatu rapi.",
       suitableFor:
         "Gigi depan berlubang, patah sebagian, bercelah, atau penggantian tambalan lama yang berubah warna.",
-      image: "assets/cases/estetik-patah-depan.jpg",
-      imageWidth: 800,
-      imageHeight: 1422,
-      imageAlt: "Hasil sebelum dan sesudah Penambalan Estetik gigi depan patah",
-      ctaLabel: "Booking Penambalan Estetik"
+      image: "assets/cases/estetik-card-ba.jpg",
+      imageWidth: 1200,
+      imageHeight: 440,
+      imageAlt: "Perbandingan sebelum dan sesudah Penambalan Estetik gigi depan patah",
+      ctaLabel: "Booking Promo Penambalan Estetik",
+      previewLabel: "Lihat Detail Foto"
     }
   ],
 
@@ -133,7 +172,7 @@ window.CLINIC_DATA = {
       bookingValue: "Veneer Gigi",
       name: "Veneer Gigi",
       category: "Estetik",
-      priceText: "Konsultasi & estimasi via WhatsApp",
+      priceText: "Estimasi menyesuaikan jumlah gigi saat konsultasi",
       description:
         "Perbaikan bentuk, ukuran, celah, dan warna gigi depan agar proporsi senyum tampak lebih rapi dan natural.",
       ctaLabel: "Pilih Jadwal Veneer"
@@ -143,9 +182,9 @@ window.CLINIC_DATA = {
       bookingValue: "PSA (Perawatan Saluran Akar)",
       name: "PSA (Perawatan Saluran Akar)",
       category: "Konservasi Gigi",
-      priceText: "Konsultasi & estimasi via WhatsApp",
+      priceText: "Estimasi menyesuaikan kondisi akar saat pemeriksaan",
       description:
-        "Membersihkan jaringan saraf gigi yang terinfeksi akibat lubang dalam agar gigi asli tetap dapat dipertahankan tanpa dicabut.",
+        "Membersihkan jaringan saraf gigi yang terinfeksi akibat lubang dalam agar gigi asli tetap dipertahankan tanpa dicabut.",
       ctaLabel: "Konsultasi Jadwal PSA"
     },
     {
@@ -153,7 +192,7 @@ window.CLINIC_DATA = {
       bookingValue: "Gigi Tiruan",
       name: "Gigi Tiruan",
       category: "Rehabilitasi",
-      priceText: "Konsultasi & estimasi via WhatsApp",
+      priceText: "Pilihan bahan dan estimasi disesuaikan saat konsultasi",
       description:
         "Menggantikan satu atau beberapa gigi yang hilang untuk mengembalikan kenyamanan mengunyah, bicara, dan tampilan senyum.",
       ctaLabel: "Konsultasi Gigi Tiruan"
@@ -372,8 +411,8 @@ window.CLINIC_DATA = {
       id: "case-bleaching-4",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #4",
-      note: "Pencerahan gigi merata dengan hasil natural.",
+      title: "Bleaching Noda Kopi & Teh",
+      note: "Pencerahan gigi merata dengan hasil natural setelah satu sesi.",
       image: "assets/cases/bleaching-hasil-1.jpg",
       width: 800,
       height: 1422,
@@ -383,8 +422,8 @@ window.CLINIC_DATA = {
       id: "case-bleaching-5",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #5",
-      note: "Perubahan tingkat kecerahan setelah satu kunjungan.",
+      title: "Pencerahan Warna Enamel Alami",
+      note: "Perubahan tingkat kecerahan gigi setelah satu kunjungan.",
       image: "assets/cases/bleaching-hasil-2.jpg",
       width: 800,
       height: 1422,
@@ -394,8 +433,8 @@ window.CLINIC_DATA = {
       id: "case-bleaching-6",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #6",
-      note: "Mengurangi kekuningan enamel agar senyum lebih segar.",
+      title: "Bleaching Gigi Atas & Bawah",
+      note: "Mengurangi kekuningan enamel agar senyum tampak lebih segar.",
       image: "assets/cases/bleaching-hasil-3.jpg",
       width: 800,
       height: 1422,
@@ -405,8 +444,8 @@ window.CLINIC_DATA = {
       id: "case-bleaching-7",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #7",
-      note: "Warna gigi naik beberapa tingkat lebih cerah tanpa rasa ngilu berlebih.",
+      title: "Pencerahan Gigi Satu Sesi UV",
+      note: "Warna gigi naik lebih cerah dengan prosedur yang nyaman.",
       image: "assets/cases/bleaching-hasil-4.jpg",
       width: 800,
       height: 1422,
@@ -416,7 +455,7 @@ window.CLINIC_DATA = {
       id: "case-bleaching-8",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #8",
+      title: "Bleaching Noda Makanan Menahun",
       note: "Perawatan pencerahan gigi pada noda makanan bertahun-tahun.",
       image: "assets/cases/bleaching-hasil-5.jpg",
       width: 800,
@@ -427,7 +466,7 @@ window.CLINIC_DATA = {
       id: "case-bleaching-9",
       category: "bleaching",
       categoryLabel: "Express White Bleaching",
-      title: "Express White Bleaching Kasus #9",
+      title: "Bleaching Cerah Merata",
       note: "Hasil akhir cerah bersih pada rahang atas dan bawah.",
       image: "assets/cases/bleaching-hasil-6.jpg",
       width: 800,
@@ -541,42 +580,42 @@ window.CLINIC_DATA = {
       initials: "IM",
       focus: "Estetik & Perawatan Saluran Akar (PSA)",
       group: "estetik",
-      schedule: "Selasa 09.00 - 13.00, Rabu 17.00 - 20.00, Kamis 09.00 - 13.00"
+      schedule: "Selasa 09.00 - 13.00 · Rabu 17.00 - 20.00 · Kamis 09.00 - 13.00"
     },
     {
       name: "drg. Kireina Nursyifa",
       initials: "KN",
       focus: "Estetik",
       group: "estetik",
-      schedule: "Minggu 13.00 - 17.00, Senin 09.00 - 13.00"
+      schedule: "Minggu 13.00 - 17.00 · Senin 09.00 - 13.00"
     },
     {
       name: "drg. Dayu Puspasari",
       initials: "DP",
       focus: "Estetik",
       group: "estetik",
-      schedule: "Cek jadwal praktik via WhatsApp"
+      schedule: "Jadwal fleksibel · Konfirmasi via WhatsApp"
     },
     {
       name: "drg. Sunti Utami",
       initials: "SU",
       focus: "Dokter Gigi Umum",
       group: "umum",
-      schedule: "Cek jadwal praktik via WhatsApp"
+      schedule: "Jadwal fleksibel · Konfirmasi via WhatsApp"
     },
     {
       name: "drg. Erwin Satrya Firdaus",
       initials: "EF",
       focus: "Dokter Gigi Umum",
       group: "umum",
-      schedule: "Cek jadwal praktik via WhatsApp"
+      schedule: "Jadwal fleksibel · Konfirmasi via WhatsApp"
     },
     {
       name: "drg. Sylvia",
       initials: "SY",
       focus: "Dokter Gigi",
       group: "umum",
-      schedule: "Cek jadwal praktik via WhatsApp"
+      schedule: "Jadwal fleksibel · Konfirmasi via WhatsApp"
     }
   ],
 
@@ -589,16 +628,16 @@ window.CLINIC_DATA = {
       detail: "Pembersihan karang gigi menggunakan air hangat agar terasa jauh lebih nyaman dan minim ngilu."
     },
     {
-      title: "UV Bleaching & Digital X-Ray",
-      detail: "Didukung lampu UV untuk pencerahan gigi, Digital X-Ray, serta Intraoral Camera untuk melihat kondisi gigi secara jelas."
+      title: "UV Bleaching, Digital X-Ray & Intraoral Camera",
+      detail: "Didukung lampu UV untuk pencerahan gigi, Digital X-Ray, serta kamera intraoral agar pasien melihat kondisi gigi secara jelas."
     },
     {
-      title: "Nyaman & Ramah Akses",
-      detail: "Ruang tunggu ber-Wi-Fi, mushola, toilet bersih, serta akses kursi roda."
+      title: "Ruang Tunggu Nyaman & Ramah Akses",
+      detail: "Sofa ruang tunggu ber-Wi-Fi, mushola, toilet bersih, serta akses kursi roda."
     },
     {
       title: "Parkiran Basement Luas",
-      detail: "Tersedia area parkir basement untuk mobil dan motor di Gedung Lima, Jl. Sunda 55-61."
+      detail: "Area parkir basement untuk mobil dan motor langsung di Gedung Lima, Jl. Sunda 55-61."
     }
   ],
 
@@ -612,7 +651,7 @@ window.CLINIC_DATA = {
     },
     {
       q: "Apakah anak-anak bisa perawatan di sini?",
-      a: "Bisa. Dokter gigi kami terbiasa menangani pasien anak dengan pendekatan yang sabar dan ramah."
+      a: "Bisa. Dokter gigi kami terbiasa menangani pasien anak dengan pendekatan yang sabar dan ramah, didukung ruang tindakan dengan TV dan dekorasi ramah anak."
     },
     {
       q: "Apakah perawatan di Infinite Dental Care sakit?",

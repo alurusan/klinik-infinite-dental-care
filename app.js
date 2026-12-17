@@ -33,16 +33,23 @@
     return yyyy + "-" + mm + "-" + dd;
   }
 
-  function formatDateIndonesian(isoDate) {
+  function formatDateIndonesian(isoDate, shortDay) {
     if (!isoDate || isoDate.indexOf("-") === -1) return isoDate || "-";
     var parts = isoDate.split("-");
-    var months = [
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10) - 1;
+    var day = parseInt(parts[2], 10);
+    var dateObj = new Date(y, m, day);
+    var days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    var monthsShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    var monthsLong = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
-    var monthIdx = parseInt(parts[1], 10) - 1;
-    var monthName = months[monthIdx] || parts[1];
-    return parseInt(parts[2], 10) + " " + monthName + " " + parts[0];
+    if (shortDay) {
+      return days[dateObj.getDay()] + ", " + day + " " + monthsShort[m] + " " + y;
+    }
+    return day + " " + (monthsLong[m] || parts[1]) + " " + y;
   }
 
   function buildReservationMessage(fields) {
@@ -56,7 +63,7 @@
     if (fields.doctor) {
       lines.push("- Preferensi Dokter: " + fields.doctor);
     }
-    lines.push("- Tanggal: " + formatDateIndonesian(fields.date));
+    lines.push("- Tanggal: " + formatDateIndonesian(fields.date, false));
     lines.push("- Jam: " + fields.time);
     lines.push("");
     lines.push("Mohon info ketersediaan slot dan promo yang berlaku. Terima kasih.");
@@ -64,19 +71,113 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Booking Schedule Modal & Hero Quick Booking Form
+     1. Hero Real Clinic Room Switcher & 3-Room Interior Gallery
+     ------------------------------------------------------------------------ */
+  function initClinicRooms() {
+    if (!data || !Array.isArray(data.clinicRooms) || !data.clinicRooms.length) return;
+
+    var heroImg = document.getElementById("hero-room-img");
+    var heroTitle = document.getElementById("hero-room-title");
+    var heroCaption = document.getElementById("hero-room-caption");
+    var tabsWrap = document.getElementById("hero-room-tabs");
+
+    if (tabsWrap) {
+      tabsWrap.addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-room-index]");
+        if (!tab) return;
+        var idx = parseInt(tab.getAttribute("data-room-index"), 10);
+        var room = data.clinicRooms[idx];
+        if (!room) return;
+
+        tabsWrap.querySelectorAll("[data-room-index]").forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+
+        if (heroImg) {
+          heroImg.src = room.image;
+          heroImg.alt = room.alt;
+          heroImg.width = room.width;
+          heroImg.height = room.height;
+        }
+        if (heroTitle) heroTitle.textContent = room.title;
+        if (heroCaption) heroCaption.textContent = room.caption;
+        trackEvent("hero_room_switch", room.id);
+      });
+    }
+
+    var roomsGrid = document.getElementById("clinic-rooms-grid");
+    if (roomsGrid) {
+      roomsGrid.innerHTML = data.clinicRooms
+        .map(function (room) {
+          return (
+            '<figure class="room-card">' +
+            '<img src="' +
+            escapeHtml(room.image) +
+            '" alt="' +
+            escapeHtml(room.alt) +
+            '" width="' +
+            room.width +
+            '" height="' +
+            room.height +
+            '" loading="lazy" decoding="async">' +
+            "<figcaption>" +
+            "<h3>" +
+            escapeHtml(room.title) +
+            "</h3>" +
+            "<p>" +
+            escapeHtml(room.caption) +
+            "</p>" +
+            "</figcaption>" +
+            "</figure>"
+          );
+        })
+        .join("");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Smart Mobile Sticky CTA (Hides while Hero is visible)
+     ------------------------------------------------------------------------ */
+  function initSmartMobileSticky() {
+    var sticky = document.getElementById("mobile-sticky-bar");
+    var hero = document.getElementById("hero");
+    if (!sticky || !hero) return;
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            sticky.classList.toggle("is-hidden", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.08 }
+      );
+      observer.observe(hero);
+    } else {
+      sticky.classList.remove("is-hidden");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Quick Schedule Bar & Booking Modal (with Indonesian Date Display)
      ------------------------------------------------------------------------ */
   var bookingModal = null;
   var bookingTriggerEl = null;
 
+  function syncReadableDate(inputId, labelId) {
+    var input = document.getElementById(inputId);
+    var label = document.getElementById(labelId);
+    if (!input || !label) return;
+    label.textContent = input.value ? formatDateIndonesian(input.value, true) : "";
+  }
+
   function populateSelectOptions() {
     if (!data) return;
 
-    var treatmentSelects = [
-      document.getElementById("hero-treatment"),
-      document.getElementById("modal-treatment")
-    ];
-    treatmentSelects.forEach(function (sel) {
+    ["qs-treatment", "modal-treatment"].forEach(function (id) {
+      var sel = document.getElementById(id);
       if (!sel || !Array.isArray(data.bookingTreatments)) return;
       sel.innerHTML = data.bookingTreatments
         .map(function (t) {
@@ -85,11 +186,8 @@
         .join("");
     });
 
-    var timeSelects = [
-      document.getElementById("hero-time"),
-      document.getElementById("modal-time")
-    ];
-    timeSelects.forEach(function (sel) {
+    ["qs-time", "modal-time"].forEach(function (id) {
+      var sel = document.getElementById(id);
       if (!sel || !Array.isArray(data.bookingTimeSlots)) return;
       sel.innerHTML = data.bookingTimeSlots
         .map(function (slot) {
@@ -111,12 +209,18 @@
     }
 
     var today = getDefaultBookingDate();
-    ["hero-date", "modal-date"].forEach(function (id) {
-      var input = document.getElementById(id);
-      if (input) {
-        input.min = today;
-        input.value = today;
-      }
+    [
+      ["qs-date", "qs-date-readable"],
+      ["modal-date", "modal-date-readable"]
+    ].forEach(function (pair) {
+      var input = document.getElementById(pair[0]);
+      if (!input) return;
+      input.min = today;
+      input.value = today;
+      syncReadableDate(pair[0], pair[1]);
+      input.addEventListener("change", function () {
+        syncReadableDate(pair[0], pair[1]);
+      });
     });
   }
 
@@ -145,7 +249,6 @@
     var opts = options || {};
 
     var modalName = document.getElementById("modal-name");
-    var modalPhone = document.getElementById("modal-phone");
     var modalTreatment = document.getElementById("modal-treatment");
     var modalDoctor = document.getElementById("modal-doctor");
     var modalDate = document.getElementById("modal-date");
@@ -154,12 +257,15 @@
     var previewCard = document.getElementById("wa-preview-card");
 
     if (modalError) modalError.hidden = true;
-    if (previewCard && !opts.autoPreview) previewCard.hidden = true;
+    if (previewCard) previewCard.hidden = true;
 
-    if (opts.name && modalName) modalName.value = opts.name;
-    if (opts.phone && modalPhone) modalPhone.value = opts.phone;
-    if (opts.date && modalDate) modalDate.value = opts.date;
-    if (opts.time && modalTime) modalTime.value = opts.time;
+    if (opts.date && modalDate) {
+      modalDate.value = opts.date;
+      syncReadableDate("modal-date", "modal-date-readable");
+    }
+    if (opts.time && modalTime) {
+      modalTime.value = opts.time;
+    }
 
     if (opts.treatment && modalTreatment) {
       var found = false;
@@ -185,21 +291,7 @@
 
     bookingModal.hidden = false;
     document.body.style.overflow = "hidden";
-
-    if (opts.autoPreview) {
-      showReservationPreview({
-        name: opts.name,
-        phone: opts.phone,
-        treatment: opts.treatment,
-        doctor: opts.doctor || "",
-        date: opts.date,
-        time: opts.time
-      });
-      var sendBtn = document.getElementById("wa-direct-link");
-      if (sendBtn) sendBtn.focus();
-    } else if (modalName) {
-      modalName.focus();
-    }
+    if (modalName) modalName.focus();
   }
 
   function closeBookingModal() {
@@ -215,29 +307,16 @@
   function initBookingSystem() {
     populateSelectOptions();
 
-    var heroForm = document.getElementById("hero-booking-form");
-    var heroError = document.getElementById("hero-form-error");
-    if (heroForm) {
-      heroForm.addEventListener("submit", function (e) {
+    var quickForm = document.getElementById("hero-quick-schedule");
+    if (quickForm) {
+      quickForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        var name = document.getElementById("hero-name").value.trim();
-        var phone = document.getElementById("hero-phone").value.trim();
-        var treatment = document.getElementById("hero-treatment").value;
-        var date = document.getElementById("hero-date").value;
-        var time = document.getElementById("hero-time").value;
-
-        if (!name || !phone || !date) {
-          if (heroError) {
-            heroError.textContent = "Mohon lengkapi nama pasien, nomor WhatsApp, dan tanggal kunjungan.";
-            heroError.hidden = false;
-          }
-          return;
-        }
-        if (heroError) heroError.hidden = true;
-
+        var treatment = document.getElementById("qs-treatment").value;
+        var date = document.getElementById("qs-date").value;
+        var time = document.getElementById("qs-time").value;
         openBookingModal(
-          { name: name, phone: phone, treatment: treatment, date: date, time: time, autoPreview: true },
-          document.getElementById("hero-form-submit")
+          { treatment: treatment, date: date, time: time },
+          document.getElementById("qs-submit-btn")
         );
       });
     }
@@ -300,7 +379,6 @@
       });
     }
 
-    // Delegated listener for all [data-open-booking] buttons across page
     document.addEventListener("click", function (e) {
       var trigger = e.target.closest("[data-open-booking]");
       if (!trigger) return;
@@ -329,7 +407,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Mobile Menu Toggle
+     4. Mobile Menu Toggle
      ------------------------------------------------------------------------ */
   function initMobileMenu() {
     var toggle = document.getElementById("mobile-menu-toggle");
@@ -361,7 +439,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Render Signature Promos, Priority Treatments & Catalog (Zero Numbering)
+     5. Render Signature Promos, Priority Treatments & Catalog
      ------------------------------------------------------------------------ */
   function renderTreatments() {
     var sigContainer = document.getElementById("signature-promo-list");
@@ -379,100 +457,18 @@
     if (sigContainer) {
       sigContainer.innerHTML = data.signaturePromos
         .map(function (item, idx) {
-          if (idx === 0) {
-            return (
-              '<article class="promo-card is-flagship" id="promo-' +
-              escapeHtml(item.id) +
-              '">' +
-              '<div class="flagship-media-box">' +
-              '<button type="button" class="flagship-thumb-btn" data-open-case="' +
-              escapeHtml(item.caseId) +
-              '" aria-label="Lihat perbandingan sebelum dan sesudah Dental Spa">' +
-              '<img src="' +
-              escapeHtml(item.image) +
-              '" alt="' +
-              escapeHtml(item.imageAlt) +
-              '" width="' +
-              item.imageWidth +
-              '" height="' +
-              item.imageHeight +
-              '" loading="lazy" decoding="async">' +
-              "</button>" +
-              '<button type="button" class="preview-link-btn" data-open-case="' +
-              escapeHtml(item.caseId) +
-              '">Lihat Slider Before-After</button>' +
-              "</div>" +
-              '<div class="promo-body">' +
-              "<div>" +
-              '<div class="promo-top">' +
-              '<span class="promo-tag">' +
-              escapeHtml(item.badge) +
-              "</span>" +
-              '<span class="promo-duration">Durasi ' +
-              escapeHtml(item.duration) +
-              "</span>" +
-              "</div>" +
-              "<h3>" +
-              escapeHtml(item.name) +
-              "</h3>" +
-              '<p class="promo-desc">' +
-              escapeHtml(item.summary) +
-              "</p>" +
-              '<p class="promo-suitable"><strong>Cocok untuk:</strong> ' +
-              escapeHtml(item.suitableFor) +
-              "</p>" +
-              "</div>" +
-              "<div>" +
-              '<div class="promo-price-row">' +
-              '<span class="price-normal" aria-label="Harga normal ' +
-              escapeHtml(item.normalPrice) +
-              '">' +
-              escapeHtml(item.normalPrice) +
-              "</span>" +
-              '<span class="price-promo">' +
-              escapeHtml(item.promoPrice) +
-              "</span>" +
-              '<span class="price-save">' +
-              escapeHtml(item.savings) +
-              "</span>" +
-              "</div>" +
-              '<div class="promo-actions">' +
-              '<button type="button" class="btn btn-light btn-lg" data-open-booking data-booking-treatment="' +
-              escapeHtml(item.bookingValue) +
-              '" data-track="promo_click" data-track-label="' +
-              escapeHtml(item.id) +
-              '">' +
-              escapeHtml(item.ctaLabel) +
-              "</button>" +
-              "</div>" +
-              "</div>" +
-              "</div>" +
-              "</article>"
-            );
-          }
-
+          var isFlagship = idx === 0;
+          var ctaClass = isFlagship ? "btn btn-light btn-lg" : "btn btn-primary btn-lg";
           return (
-            '<article class="promo-card" id="promo-' +
+            '<article class="promo-card' +
+            (isFlagship ? " is-flagship" : "") +
+            '" id="promo-' +
             escapeHtml(item.id) +
             '">' +
-            "<div>" +
-            '<div class="promo-card-header">' +
-            '<div class="promo-card-head-text">' +
-            '<div class="promo-top">' +
-            '<span class="promo-tag">' +
-            escapeHtml(item.badge) +
-            "</span>" +
-            '<span class="promo-duration">' +
-            escapeHtml(item.duration) +
-            "</span>" +
-            "</div>" +
-            "<h3>" +
-            escapeHtml(item.name) +
-            "</h3>" +
-            "</div>" +
-            '<button type="button" class="promo-mini-thumb" data-open-case="' +
+            '<div class="promo-media-wrap">' +
+            '<button type="button" class="promo-ba-trigger" data-open-case="' +
             escapeHtml(item.caseId) +
-            '" aria-label="Lihat foto before-after ' +
+            '" aria-label="Perbesar perbandingan sebelum dan sesudah ' +
             escapeHtml(item.name) +
             '">' +
             '<img src="' +
@@ -484,8 +480,30 @@
             '" height="' +
             item.imageHeight +
             '" loading="lazy" decoding="async">' +
+            '<span class="ba-corner ba-corner-left">Sebelum</span>' +
+            '<span class="ba-corner ba-corner-right">Sesudah</span>' +
             "</button>" +
+            (isFlagship
+              ? '<button type="button" class="preview-link-btn" data-open-case="' +
+                escapeHtml(item.caseId) +
+                '">' +
+                escapeHtml(item.previewLabel) +
+                "</button>"
+              : "") +
             "</div>" +
+            '<div class="promo-body">' +
+            "<div>" +
+            '<div class="promo-top">' +
+            '<span class="promo-tag">' +
+            escapeHtml(item.badge) +
+            "</span>" +
+            '<span class="promo-duration">' +
+            escapeHtml(item.duration) +
+            "</span>" +
+            "</div>" +
+            "<h3>" +
+            escapeHtml(item.name) +
+            "</h3>" +
             '<p class="promo-desc">' +
             escapeHtml(item.summary) +
             "</p>" +
@@ -493,7 +511,7 @@
             escapeHtml(item.suitableFor) +
             "</p>" +
             "</div>" +
-            "<div>" +
+            '<div class="promo-footer">' +
             '<div class="promo-price-row">' +
             '<span class="price-normal" aria-label="Harga normal ' +
             escapeHtml(item.normalPrice) +
@@ -508,16 +526,23 @@
             "</span>" +
             "</div>" +
             '<div class="promo-actions">' +
-            '<button type="button" class="btn btn-primary btn-lg" data-open-booking data-booking-treatment="' +
+            '<button type="button" class="' +
+            ctaClass +
+            '" data-open-booking data-booking-treatment="' +
             escapeHtml(item.bookingValue) +
             '" data-track="promo_click" data-track-label="' +
             escapeHtml(item.id) +
             '">' +
             escapeHtml(item.ctaLabel) +
             "</button>" +
-            '<button type="button" class="preview-link-btn" data-open-case="' +
-            escapeHtml(item.caseId) +
-            '">Lihat Before-After</button>' +
+            (!isFlagship
+              ? '<button type="button" class="preview-link-btn" data-open-case="' +
+                escapeHtml(item.caseId) +
+                '">' +
+                escapeHtml(item.previewLabel) +
+                "</button>"
+              : "") +
+            "</div>" +
             "</div>" +
             "</div>" +
             "</article>"
@@ -540,13 +565,14 @@
             "<h4>" +
             escapeHtml(item.name) +
             "</h4>" +
-            "<p>" +
+            '<p class="key-card-desc">' +
             escapeHtml(item.description) +
             "</p>" +
+            "</div>" +
+            '<div class="key-card-footer">' +
             '<p class="key-card-price">' +
             escapeHtml(item.priceText) +
             "</p>" +
-            "</div>" +
             '<button type="button" class="btn btn-secondary btn-lg btn-full" data-open-booking data-booking-treatment="' +
             escapeHtml(item.bookingValue) +
             '" data-track="booking_modal_open" data-track-label="key_' +
@@ -554,6 +580,7 @@
             '">' +
             escapeHtml(item.ctaLabel) +
             "</button>" +
+            "</div>" +
             "</article>"
           );
         })
@@ -599,7 +626,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Clinical Cases Gallery & Accessible Lightbox (with Interactive Slider)
+     6. Clinical Cases Gallery & Accessible Lightbox
      ------------------------------------------------------------------------ */
   var activeFilter = "all";
   var showAllCases = false;
@@ -701,7 +728,7 @@
         if (activeFilter === "all" && currentFilteredCases.length > 10) {
           toggleMoreBtn.hidden = false;
           toggleMoreBtn.textContent = showAllCases
-            ? "Ringkas Galeri (Tampilkan 10 Kasus Utama)"
+            ? "Ringkas Galeri (10 Kasus Utama)"
             : "Tampilkan Semua " + currentFilteredCases.length + " Kasus";
         } else {
           toggleMoreBtn.hidden = true;
@@ -838,7 +865,6 @@
       openLightboxById(card.getAttribute("data-case-id"), card);
     });
 
-    // Delegated listener for all [data-open-case] triggers (Hero strip & Signature Treatment previews)
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-open-case]");
       if (!btn) return;
@@ -876,7 +902,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Render Doctors (with Specialty Filter + Direct Booking) & Facilities
+     7. Render Doctors (with Specialty Filter + Direct Booking) & Facilities
      ------------------------------------------------------------------------ */
   function initDoctorsAndFacilities() {
     var docWrap = document.getElementById("doctors-list");
@@ -901,9 +927,9 @@
             escapeHtml(doc.initials) +
             "</div>" +
             '<div class="doctor-info">' +
-            "<h3>" +
+            "<h4>" +
             escapeHtml(doc.name) +
-            "</h3>" +
+            "</h4>" +
             '<p class="doctor-focus">' +
             escapeHtml(doc.focus) +
             "</p>" +
@@ -958,7 +984,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Render Accessible FAQ Accordion
+     8. Render Accessible FAQ Accordion
      ------------------------------------------------------------------------ */
   function renderFaqs() {
     var faqWrap = document.getElementById("faq-list");
@@ -1009,7 +1035,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Conversion Event Tracking
+     9. Conversion Event Tracking
      ------------------------------------------------------------------------ */
   function initTracking() {
     document.addEventListener("click", function (e) {
@@ -1020,6 +1046,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initClinicRooms();
+    initSmartMobileSticky();
     initBookingSystem();
     initMobileMenu();
     renderTreatments();

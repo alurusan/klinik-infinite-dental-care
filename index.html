@@ -6,7 +6,7 @@
   <title>Klinik Infinite Dental Care Bandung | Dental Spa, Bleaching &amp; Penambalan Estetik</title>
   <meta name="description" content="Klinik gigi estetik dan ramah di tengah Kota Bandung (Jl. Sunda 55-61). Promo bulanan Dental Spa, Express White Bleaching, Penambalan Estetik, Veneer, PSA, dan Gigi Tiruan. Buka setiap hari 09.00-20.00 WIB.">
   <meta property="og:title" content="Klinik Infinite Dental Care Bandung | Infinite Smile, Infinite Care">
-  <meta property="og:description" content="Perawatan gigi estetik dan keluarga di Jl. Sunda 55-61 Bandung. Scaler air hangat minim ngilu, promo bulanan, terima asuransi AdMedika, BRI Life, Medilink, serta cicilan ringan.">
+  <meta property="og:description" content="Perawatan gigi estetik dan keluarga di Jl. Sunda 55-61 Bandung. Scaler air hangat minim ngilu, ruang perawatan nyaman, promo bulanan, terima asuransi AdMedika, BRI Life, Medilink, serta cicilan ringan.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta name="theme-color" content="#081E38">
@@ -55,7 +55,7 @@
 <body>
   <a href="#utama" class="skip-link">Lewati ke konten utama</a>
 
-  <!-- Two-Tier Clinical Header (Utility Info Strip + Main Nav) -->
+  <!-- Two-Tier Clinical Header -->
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-left">
@@ -100,7 +100,7 @@
         <a href="#treatment">Treatment &amp; Promo</a>
         <a href="#kasus">Hasil Kasus</a>
         <a href="#pembayaran">Asuransi &amp; Bayar</a>
-        <a href="#dokter">Dokter</a>
+        <a href="#dokter">Dokter &amp; Ruangan</a>
         <a href="#faq">FAQ</a>
         <a href="#lokasi">Lokasi</a>
       </nav>
@@ -135,7 +135,7 @@
         <a href="#treatment">Treatment &amp; Promo</a>
         <a href="#kasus">Hasil Kasus</a>
         <a href="#pembayaran">Asuransi &amp; Bayar</a>
-        <a href="#dokter">Dokter &amp; Fasilitas</a>
+        <a href="#dokter">Dokter &amp; Ruangan</a>
         <a href="#faq">FAQ Pasien</a>
         <a href="#lokasi">Lokasi Bandung</a>
         <button
@@ -150,17 +150,17 @@
   </header>
 
   <main id="utama">
-    <!-- HERO: Tenang, ramah, booking pilih jadwal langsung di kanan + strip hasil kasus ringkas di awal -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <!-- HERO: Warm Real Clinic Interior Photo + Clean Quick Schedule Bar + Non-Disturbing Use Case Links -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="hero-kicker">Infinite Smile, Infinite Care · Bandung</p>
+            <p class="hero-kicker">Infinite Smile, Infinite Care · Jl. Sunda 55-61, Bandung</p>
             <h1 id="hero-heading">
               Perawatan gigi estetik yang <em>tenang, ramah, dan presisi.</em>
             </h1>
             <p class="hero-lead">
-              Mulai dari Dental Spa dengan scaler air hangat minim ngilu, Express White Bleaching, hingga Penambalan Estetik, Veneer, PSA, dan Gigi Tiruan. Nyaman untuk anak, mahasiswa, hingga keluarga muda di Jl. Sunda 55-61.
+              Dari Dental Spa dengan scaler air hangat minim ngilu, Express White Bleaching, hingga Penambalan Estetik, Veneer, PSA, dan Gigi Tiruan. Nyaman untuk anak, mahasiswa, hingga keluarga muda.
             </p>
 
             <div class="hero-cta-group">
@@ -181,109 +181,70 @@
               >Lihat Harga Promo</a>
             </div>
 
-            <dl class="hero-facts">
-              <div>
-                <dt>Lokasi Tengah Kota</dt>
-                <dd>Gedung Lima, Jl. Sunda 55-61, sebelah Cafe Kisah Manis (parkir basement luas)</dd>
+            <!-- Compact, Non-Disturbing Real Use Case Triggers right above the fold -->
+            <div class="hero-usecase-bar" aria-label="Akses cepat hasil perawatan pasien">
+              <div class="hero-usecase-head">
+                <span>Hasil perawatan nyata (Before-After):</span>
+                <a href="#kasus">Lihat 32 kasus</a>
               </div>
-              <div>
-                <dt>Asuransi &amp; Pembayaran</dt>
-                <dd>AdMedika, BRI Life, Medilink, QRIS, Debit/Kredit, Cicilan Ringan</dd>
+              <div class="hero-usecase-chips">
+                <button type="button" class="usecase-chip" data-open-case="case-spa-1">Dental Spa 8 Tahap</button>
+                <button type="button" class="usecase-chip" data-open-case="case-estetik-1">Penambalan Estetik</button>
+                <button type="button" class="usecase-chip" data-open-case="case-bleaching-1">Express Bleaching</button>
+                <button type="button" class="usecase-chip" data-open-case="case-estetik-2">Veneer &amp; Celah Gigi</button>
               </div>
-            </dl>
+            </div>
           </div>
 
-          <!-- Inline Quick Schedule Booking Card (Menggantikan foto gigi raksasa agar nyaman dipandang) -->
-          <div class="hero-booking-card" aria-labelledby="hero-form-title">
-            <div class="hero-booking-head">
-              <span class="booking-kicker">Booking Cepat · Respons 09.00 - 20.00 WIB</span>
-              <h2 id="hero-form-title">Pilih Jadwal Kunjungan</h2>
+          <!-- Real Clinic Interior Showcase (Warm, Authentic First Impression) -->
+          <div class="hero-clinic-visual">
+            <div class="clinic-stage">
+              <img
+                id="hero-room-img"
+                src="assets/clinic/ruang-perawatan-biru.jpg"
+                alt="Ruang perawatan utama Klinik Infinite Dental Care dengan dental unit biru modern dan lantai kayu hangat"
+                width="1200"
+                height="900"
+                fetchpriority="high"
+                decoding="async"
+              >
+              <div class="clinic-stage-caption">
+                <strong id="hero-room-title">Ruang Perawatan Utama</strong>
+                <span id="hero-room-caption">Dental unit modern lengkap dengan monitor intraoral, scaler air hangat, dan pencahayaan nyaman.</span>
+              </div>
             </div>
 
-            <form id="hero-booking-form" class="booking-form" novalidate>
-              <div class="form-row">
-                <div class="field">
-                  <label for="hero-name">Nama Pasien *</label>
-                  <input type="text" id="hero-name" name="name" required autocomplete="name" placeholder="Nama lengkap Anda">
-                </div>
-                <div class="field">
-                  <label for="hero-phone">Nomor WhatsApp *</label>
-                  <input type="tel" id="hero-phone" name="phone" required autocomplete="tel" placeholder="Contoh: 0812xxxxxxxx">
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="hero-treatment">Treatment yang Diinginkan *</label>
-                <select id="hero-treatment" name="treatment" required></select>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="hero-date">Tanggal Kunjungan *</label>
-                  <input type="date" id="hero-date" name="date" required>
-                </div>
-                <div class="field">
-                  <label for="hero-time">Jam (09.00 - 20.00) *</label>
-                  <select id="hero-time" name="time" required></select>
-                </div>
-              </div>
-
-              <p id="hero-form-error" class="form-error" role="alert" hidden></p>
-
-              <button type="submit" class="btn btn-primary btn-lg btn-full" id="hero-form-submit">
-                Siapkan Reservasi ke WhatsApp
-              </button>
-              <p class="form-helper">
-                DP 50% untuk keep harga promo bulanan. Reschedule cukup chat admin.
-              </p>
-            </form>
+            <div class="room-tabs" role="tablist" aria-label="Pilih foto ruangan klinik" id="hero-room-tabs">
+              <button type="button" role="tab" class="room-tab is-active" aria-selected="true" data-room-index="0">Ruang Perawatan</button>
+              <button type="button" role="tab" class="room-tab" aria-selected="false" data-room-index="1">Ruang Tunggu</button>
+              <button type="button" role="tab" class="room-tab" aria-selected="false" data-room-index="2">Ramah Anak &amp; Dewasa</button>
+            </div>
           </div>
         </div>
 
-        <!-- Strip Ringkas Hasil Perawatan Nyata di Awal (Proporsi nyaman & tidak mengganggu, klik untuk perbesar) -->
-        <div class="hero-cases-strip" aria-label="Cuplikan hasil perawatan nyata">
-          <div class="hero-cases-head">
-            <div>
-              <strong>Hasil Perawatan Nyata Pasien</strong>
-              <span>Pratinjau ringkas before-after. Klik kartu mana saja untuk melihat perbandingan detail.</span>
-            </div>
-            <a href="#kasus" class="hero-cases-more">Lihat Semua 32 Kasus</a>
+        <!-- Clean Docked Quick Schedule Strip (Indonesian Date Display + Pre-fills Booking Modal) -->
+        <form id="hero-quick-schedule" class="quick-schedule-bar" aria-label="Pilih jadwal kunjungan cepat" novalidate>
+          <div class="qs-field qs-treatment">
+            <label for="qs-treatment">Pilih Treatment</label>
+            <select id="qs-treatment" name="treatment"></select>
           </div>
 
-          <div class="hero-cases-grid">
-            <button type="button" class="hero-case-pill" data-open-case="case-spa-1">
-              <img src="assets/cases/hero-dental-spa-after.jpg" alt="Hasil Dental Spa di Klinik Infinite Dental Care" width="1200" height="800" fetchpriority="high">
-              <span class="pill-text">
-                <strong>Dental Spa 8 Tahap</strong>
-                <span>Lihat slider Before-After</span>
-              </span>
-            </button>
-
-            <button type="button" class="hero-case-pill" data-open-case="case-estetik-1">
-              <img src="assets/cases/estetik-patah-depan.jpg" alt="Hasil Penambalan Estetik gigi depan patah" width="800" height="1422" loading="eager">
-              <span class="pill-text">
-                <strong>Penambalan Estetik</strong>
-                <span>Restorasi gigi depan patah</span>
-              </span>
-            </button>
-
-            <button type="button" class="hero-case-pill" data-open-case="case-bleaching-1">
-              <img src="assets/cases/bleaching-shade-1.jpg" alt="Hasil Express White Bleaching 1 sesi" width="800" height="1422" loading="eager">
-              <span class="pill-text">
-                <strong>Express Bleaching</strong>
-                <span>Lebih cerah dalam 1 sesi UV</span>
-              </span>
-            </button>
-
-            <button type="button" class="hero-case-pill" data-open-case="case-estetik-2">
-              <img src="assets/cases/estetik-celah-gigi.jpg" alt="Hasil penutupan celah gigi depan dan veneer" width="800" height="1422" loading="eager">
-              <span class="pill-text">
-                <strong>Veneer &amp; Celah Gigi</strong>
-                <span>Penutupan celah natural</span>
-              </span>
-            </button>
+          <div class="qs-field qs-date">
+            <label for="qs-date">
+              Tanggal <span id="qs-date-readable" class="date-readable"></span>
+            </label>
+            <input type="date" id="qs-date" name="date" required>
           </div>
-        </div>
+
+          <div class="qs-field qs-time">
+            <label for="qs-time">Jam (09.00 - 20.00)</label>
+            <select id="qs-time" name="time"></select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg qs-submit" id="qs-submit-btn">
+            Lanjut Booking
+          </button>
+        </form>
       </div>
     </section>
 
@@ -292,20 +253,13 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Signature Treatments &amp; Promo</p>
-          <div class="section-head-split">
-            <div>
-              <h2 id="treatment-heading">Perawatan unggulan dengan <em>harga promo bulanan.</em></h2>
-              <p class="section-intro">
-                Harga transparan untuk tiga perawatan favorit pasien di Infinite Dental Care Bandung, dilengkapi layanan Veneer, PSA, dan Gigi Tiruan.
-              </p>
-            </div>
-            <p class="promo-policy-note">
-              DP 50% untuk keep promo. Reschedule cukup chat admin 09.00 - 20.00 WIB.
-            </p>
-          </div>
+          <h2 id="treatment-heading">Perawatan unggulan dengan <em>harga promo bulanan.</em></h2>
+          <p class="section-intro">
+            Harga transparan untuk tiga perawatan favorit pasien di Infinite Dental Care Bandung. Amankan kuota promo dengan <strong>DP 50%</strong>; reschedule cukup hubungi admin di jam 09.00 - 20.00 WIB.
+          </p>
         </div>
 
-        <!-- 3 Signature Promos: #1 Deep Coastal Navy Flagship + #2/#3 Crisp White Paired (gambar ringkas & nyaman) -->
+        <!-- 3 Signature Promos: Flagship Coastal Navy Dental Spa + Clean Paired Cards with 16:9 Side-by-Side Previews -->
         <div class="signature-grid" id="signature-promo-list" aria-live="polite">
           <noscript>
             <p>Aktifkan JavaScript untuk melihat detail promo, atau hubungi WhatsApp 0877-7776-6040.</p>
@@ -355,14 +309,14 @@
       </div>
     </section>
 
-    <!-- GALERI BANYAK USE CASE (32 Kasus Klinis Asli dalam Grid Ringkas & Nyaman) -->
+    <!-- GALERI BANYAK USE CASE (32 Kasus Klinis Asli dalam Bingkai Rapi & Tidak Terpotong) -->
     <section class="section section-cases" id="kasus" aria-labelledby="kasus-heading">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Hasil Perawatan Pasien</p>
           <h2 id="kasus-heading">Dokumentasi asli <em>sebelum &amp; sesudah</em> perawatan.</h2>
           <p class="section-intro">
-            Seluruh foto diambil dari kasus nyata di Klinik Infinite Dental Care dengan izin pasien. Disajikan dalam ukuran ringkas yang nyaman dilihat; klik foto mana saja untuk memperbesar detail.
+            Seluruh foto diambil dari kasus nyata di Klinik Infinite Dental Care dengan izin pasien. Klik foto mana saja untuk memperbesar detail perbandingan.
           </p>
         </div>
 
@@ -397,7 +351,7 @@
           <div class="payment-col">
             <div class="partner-block">
               <h3 class="block-label">Asuransi &amp; Corporate Rekanan</h3>
-              <div class="logo-strip" aria-label="Daftar asuransi rekanan">
+              <div class="logo-grid" aria-label="Daftar asuransi rekanan">
                 <div class="partner-logo-card" title="AdMedika">
                   <svg class="partner-svg" viewBox="0 0 180 44" role="img" aria-label="Logo AdMedika">
                     <rect x="2" y="8" width="28" height="28" rx="6" fill="#0B4F8A"/>
@@ -427,7 +381,7 @@
 
             <div class="partner-block">
               <h3 class="block-label">Metode Pembayaran di Klinik</h3>
-              <div class="logo-strip" aria-label="Metode pembayaran yang diterima">
+              <div class="logo-grid" aria-label="Metode pembayaran yang diterima">
                 <div class="partner-logo-card">
                   <svg class="partner-svg" viewBox="0 0 130 44" role="img" aria-label="QRIS">
                     <rect x="2" y="10" width="24" height="24" rx="4" fill="none" stroke="#081E38" stroke-width="2.2"/>
@@ -478,16 +432,29 @@
       </div>
     </section>
 
-    <!-- TIM DOKTER & KENYAMANAN KLINIK -->
-    <section class="section section-team" id="dokter" aria-labelledby="dokter-heading">
+    <!-- SUASANA RUANGAN KLINIK, FASILITAS & TIM DOKTER -->
+    <section class="section section-team" id="dokter" aria-labelledby="ruangan-heading">
       <div class="container">
-        <p class="section-kicker">Tim Dokter &amp; Kenyamanan Klinik</p>
+        <!-- Real Clinic Rooms Gallery (3 Foto Asli dari Folder RUANGAN) -->
+        <div class="clinic-rooms-block">
+          <div class="section-header">
+            <p class="section-kicker">Suasana &amp; Ruangan Klinik</p>
+            <h2 id="ruangan-heading">Ruang perawatan bersih dan nyaman di <em>Jl. Sunda, Bandung.</em></h2>
+            <p class="section-intro">
+              Dirancang agar pasien anak, mahasiswa, hingga keluarga merasa rileks sejak memasuki area resepsionis hingga selesai perawatan.
+            </p>
+          </div>
 
+          <div class="rooms-grid" id="clinic-rooms-grid"></div>
+        </div>
+
+        <!-- Doctors + Facilities Split -->
         <div class="team-layout">
           <div class="doctors-col">
-            <h2 id="dokter-heading">Ditangani dokter gigi yang <em>ramah dan komunikatif.</em></h2>
+            <p class="section-kicker">Tim Dokter Gigi</p>
+            <h3 class="team-subheading">Ditangani dokter gigi yang <em>ramah dan komunikatif.</em></h3>
             <p class="section-intro">
-              Melayani pasien anak, mahasiswa, hingga keluarga dengan penjelasan jelas sebelum tindakan. Jadwal praktik dapat berubah sewaktu-waktu.
+              Menjelaskan kondisi gigi dan pilihan tindakan secara transparan sebelum perawatan dimulai.
             </p>
 
             <div class="doctor-filters" role="group" aria-label="Filter spesialisasi dokter" id="doctor-filters">
@@ -502,7 +469,7 @@
           <aside class="facilities-col" aria-labelledby="fasilitas-heading">
             <h3 id="fasilitas-heading">Peralatan &amp; Fasilitas Klinik</h3>
             <p class="facilities-intro">
-              Dirancang agar setiap kunjungan di tengah Kota Bandung terasa nyaman, mudah diakses, dan minim ngilu.
+              Berdiri sejak 2022 di Gedung Lima dengan fasilitas lengkap untuk kenyamanan setiap kunjungan.
             </p>
             <div class="facilities-list" id="facilities-list"></div>
           </aside>
@@ -510,7 +477,7 @@
       </div>
     </section>
 
-    <!-- FAQ PASIEN -->
+    <!-- FAQ PASIEN (With Warm Clinic Waiting Lounge Visual) -->
     <section class="section section-tinted section-faq" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-layout">
         <div class="faq-intro">
@@ -527,6 +494,18 @@
             data-track="booking_modal_open"
             data-track-label="faq_cta"
           >Pilih Jadwal Konsultasi</button>
+
+          <figure class="faq-clinic-photo">
+            <img
+              src="assets/clinic/ruang-tunggu-resepsionis.jpg"
+              alt="Area tunggu nyaman dan resepsionis Klinik Infinite Dental Care di Jl. Sunda Bandung"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+            <figcaption>Area resepsionis dan ruang tunggu Klinik Infinite Dental Care Bandung.</figcaption>
+          </figure>
         </div>
 
         <div class="faq-list" id="faq-list"></div>
@@ -645,7 +624,7 @@
         <a href="#treatment">Treatment &amp; Promo</a>
         <a href="#kasus">Hasil Kasus</a>
         <a href="#pembayaran">Asuransi &amp; Bayar</a>
-        <a href="#dokter">Tim Dokter</a>
+        <a href="#dokter">Dokter &amp; Ruangan</a>
         <a href="#faq">FAQ</a>
         <a href="#lokasi">Lokasi</a>
       </div>
@@ -655,8 +634,8 @@
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bottom CTA Bar -->
-  <div class="mobile-sticky-cta" aria-label="Tombol booking cepat">
+  <!-- Mobile Sticky Bottom CTA Bar (Muncul otomatis setelah melewati Hero) -->
+  <div class="mobile-sticky-cta is-hidden" id="mobile-sticky-bar" aria-label="Tombol booking cepat">
     <button
       type="button"
       id="mobile-sticky-booking"
@@ -703,7 +682,9 @@
 
           <div class="form-row">
             <div class="field">
-              <label for="modal-date">Tanggal *</label>
+              <label for="modal-date">
+                Tanggal * <span id="modal-date-readable" class="date-readable"></span>
+              </label>
               <input type="date" id="modal-date" name="date" required>
             </div>
             <div class="field">
@@ -715,7 +696,7 @@
           <p id="modal-form-error" class="form-error" role="alert" hidden></p>
 
           <button type="submit" class="btn btn-primary btn-lg btn-full" id="modal-form-submit">
-            Siapkan &amp; Kirim Reservasi ke WhatsApp
+            Siapkan Reservasi WhatsApp
           </button>
         </form>
 
@@ -764,7 +745,6 @@
       </div>
 
       <div class="lightbox-media">
-        <!-- Interactive Before-After Slider (aktif khusus kasus Dental Spa) -->
         <div class="ba-stage" id="lightbox-ba-stage" hidden>
           <img
             src="assets/cases/hero-dental-spa-after.jpg"
@@ -802,7 +782,7 @@
           >
         </div>
 
-        <img id="lightbox-img" src="" alt="" width="800" height="1000">
+        <img id="lightbox-img" alt="" width="800" height="1000" hidden>
       </div>
 
       <div class="lightbox-footer">
